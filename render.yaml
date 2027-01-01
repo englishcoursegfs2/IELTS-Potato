@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: english-potato-ielts-academy
+    runtime: node
+    plan: starter
+    buildCommand: node --check server.js
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "26"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: DB_FILE
+        value: /var/data/academy.sqlite
+    disk:
+      name: academy-data
+      mountPath: /var/data
+      sizeGB: 1

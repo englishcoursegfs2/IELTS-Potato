@@ -3,7 +3,9 @@ setInterval(()=>{try{expire()}catch(e){console.error('Exam expiry failed',e.code
 import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
 import {api,check} from './api.js'
-const port=Number(process.env.PORT||8787),origin=process.env.ORIGIN||'http://localhost:'+port
+const port=Number(process.env.PORT||8787)
+const host=process.env.HOST||'127.0.0.1'
+const origin=new URL(process.env.ORIGIN||process.env.RENDER_EXTERNAL_URL||'http://localhost:'+port).origin
 const types={wav:'audio/wav',html:'text/html',js:'text/javascript',css:'text/css',svg:'image/svg+xml',png:'image/png',woff2:'font/woff2',webmanifest:'application/manifest+json'}
 export const server=createServer(async(req,res)=>{
  res.setHeader('Content-Security-Policy',"default-src 'self'; media-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
@@ -47,5 +49,5 @@ export const server=createServer(async(req,res)=>{
  res.end(JSON.stringify({error:e.status?e.message:'Request failed. Please try again.'}))
  }
 })
-if(import.meta.main)server.listen(port,'127.0.0.1',()=>console.log(origin))
+if(import.meta.main)server.listen(port,host,()=>console.log(origin))
 
